@@ -2,16 +2,23 @@
 
 namespace App\Models;
 
+use Database\Factories\JobFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use App\Models\Tag;
-
 
 class Job extends Model
 {
-    /** @use HasFactory<\Database\Factories\JobFactory> */
+    /** @use HasFactory<JobFactory> */
     use HasFactory;
+
+    public function tag(string $tagName): Tag
+    {
+        $tag = Tag::firstOrCreate(['name' => $tagName]);
+        $this->tags()->attach($tag);
+
+        return $tag;
+    }
 
     public function tags(): BelongsToMany
     {

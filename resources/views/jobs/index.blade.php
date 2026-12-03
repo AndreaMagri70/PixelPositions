@@ -13,9 +13,11 @@
             <x-section-heading>FEATURED JOBS</x-section-heading>
 
             <div class="grid lg:grid-cols-3 gap-8 mt-6">
-                <x-job-card />
-                <x-job-card />
-                <x-job-card />
+                @foreach ($jobs as $job)
+                @if ($job->featured)
+                <x-job-card :$job />
+                @endif
+                @endforeach
             </div>
         </section>
 
@@ -23,16 +25,9 @@
             <x-section-heading>TAGS</x-section-heading>
 
             <div class="mt-6 space-x-1">
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
-                <x-tag>TAG</x-tag>
+                @foreach ($tags as $tag)
+                <x-tag :tag="$tag" />
+                @endforeach
 
             </div>
 
@@ -42,11 +37,9 @@
         <section>
             <x-section-heading>RECENT JOBS</x-section-heading>
 
-            <div class="mt-6 space-y-3">
-                <x-job-card-wide></x-job-card-wide>
-                <x-job-card-wide></x-job-card-wide>
-                <x-job-card-wide></x-job-card-wide>
-            </div>
+            @foreach ($jobs as $job)
+            <x-job-card-wide :job="$job" />
+            @endforeach
         </section>
     </div>
 

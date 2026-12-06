@@ -1,0 +1,1 @@
+<hr {{ $attributes->merge(['class' => 'h-px bg-white/50']) }}>

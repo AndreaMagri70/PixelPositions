@@ -12,6 +12,18 @@ class Job extends Model
     /** @use HasFactory<JobFactory> */
     use HasFactory;
 
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'title',
+        'salary',
+        'location',
+        'schedule',
+        'url',
+        'featured',
+    ];
+
     public function tag(string $tagName): Tag
     {
         $tag = Tag::firstOrCreate(['name' => $tagName]);

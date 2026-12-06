@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pixel Positions</title>
     <link
-    href="https://font.googleapis.com/css2?family=Hanken+Grotesk:wght@100;500;600;700;800&display=swap" rel="stylesheet">
+        href="https://font.googleapis.com/css2?family=Hanken+Grotesk:wght@100;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -29,9 +29,24 @@
                 <a href="#">Companies</a>
             </div>
 
-            <div>
-                <a href="#">Post a job</a>
+            @auth
+            <div class="flex items-center space-x-6 font-bold">
+                <a href="/jobs/create">Post a job</a>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    @method('DELETE')
+
+                    <button type="submit">Logout</button>
+                </form>
             </div>
+            @endauth
+
+            @guest
+            <div class="space-x-6 font-bold">
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+                @endguest
 
         </nav>
     </div>
